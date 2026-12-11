@@ -126,6 +126,45 @@
     @include span-columns(6);
 }
 
+.modal-info-versions {
+    clear: both;
+    padding-top: 1em;
+}
+
+.modal-info-versions-content {
+    max-height: 40vh;
+    overflow-y: auto;
+    padding-right: 1em;
+
+    h2 {
+        font-size: 1.3em;
+        margin: 1em 0 .3em;
+    }
+
+    h3 {
+        font-size: 1.1em;
+        margin: .8em 0 .2em;
+    }
+
+    ul {
+        list-style: disc;
+        margin-left: 1.5em;
+    }
+
+    ul ul {
+        list-style: circle;
+    }
+
+    li p,
+    .paragraph p {
+        margin: .2em 0;
+    }
+
+    code {
+        font-family: monospace;
+    }
+}
+
 .modal-column-table {
     table-layout: fixed;
 }

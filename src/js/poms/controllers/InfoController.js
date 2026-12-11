@@ -1,18 +1,22 @@
 angular.module('poms.media.controllers').controller('InfoController', [
     '$scope',
+    '$http',
+    'appConfig',
     '$modalInstance',
     'PomsEvents',
     'InfoService',
     'SearchService',
     (function() {
 
-        function InfoController($scope, $modalInstance, PomsEvents, InfoService, SearchService) {
+        function InfoController($scope, $http, appConfig, $modalInstance, PomsEvents, InfoService, SearchService) {
 
             this.pomsEvents = PomsEvents;
             this.infoService = InfoService;
             this.searchService = SearchService;
 
             this.$scope = $scope;
+            this.$http = $http;
+            this.appConfig = appConfig;
             this.$modalInstance = $modalInstance;
 
             this.init();
@@ -30,7 +34,18 @@ angular.module('poms.media.controllers').controller('InfoController', [
                             this.$scope.info = info;
                         }.bind(this),
                         function(error) {
-                            $scope.$emit(this.pomsEvents.error, error);
+                            this.$scope.$emit(this.pomsEvents.error, error);
+                        }.bind(this)
+                );
+                // VERSIONS.adoc of media, converted to an html fragment during the build of the media server.
+                // It is shown with ng-bind-html, so it is sanitized, and not compiled by angular.
+                this.$http.get(this.appConfig.apiHost + '/VERSIONS.html', {cache: true}).then(
+                        function(response) {
+                            this.$scope.versions = response.data;
+                        }.bind(this),
+                        function() {
+                            // not available (e.g. an older media server), just don't show it
+                            this.$scope.versions = null;
                         }.bind(this)
                 );
             },
