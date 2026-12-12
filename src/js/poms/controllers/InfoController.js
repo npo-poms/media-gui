@@ -37,9 +37,9 @@ angular.module('poms.media.controllers').controller('InfoController', [
                             this.$scope.$emit(this.pomsEvents.error, error);
                         }.bind(this)
                 );
-                // VERSIONS.adoc of media, converted to an html fragment during the build of the media server.
+                // VERSIES.adoc of media (Dutch summary of VERSIONS.adoc), converted to an html fragment during the build of the media server.
                 // It is shown with ng-bind-html, so it is sanitized, and not compiled by angular.
-                this.$http.get(this.appConfig.apiHost + '/VERSIONS.html', {cache: true}).then(
+                this.$http.get(this.appConfig.apiHost + '/VERSIES.html', {cache: true}).then(
                         function(response) {
                             this.$scope.versions = response.data;
                         }.bind(this),
