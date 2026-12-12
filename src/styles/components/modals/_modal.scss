@@ -146,13 +146,17 @@
         margin: .8em 0 .2em;
     }
 
+    // generic/_base.scss sets list-style: none on li itself, so set it on the li's here
     ul {
-        list-style: disc;
         margin-left: 1.5em;
     }
 
-    ul ul {
-        list-style: circle;
+    li {
+        list-style: disc outside;
+    }
+
+    ul ul li {
+        list-style: circle outside;
     }
 
     li p,
