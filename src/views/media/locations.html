@@ -129,10 +129,10 @@
 
     <div class="transcoding-location transcoding-location-{{transcoding.type}}-{{transcoding.transcodeService}}" ng-repeat="transcoding in locationsController.transcodings">
       <div title="{{transcoding.guiType}} {{transcoding.workflowId}} - {{transcoding.title}}" class="transcoding-location-title">
-        {{transcoding.title}} van {{transcoding | searchColumnFilter:"creationDate" }} (<span title="{{transcoding.dispatchedToURL}}">{{transcoding.dispatchedTo}}</span>))
+        {{transcoding.title}} van {{transcoding | searchColumnFilter:"creationDate" }}<span ng-if="transcoding.dispatchedTo"> (<span title="{{transcoding.dispatchedToURL}}">{{transcoding.dispatchedTo}}</span>)</span>
         <span ng-if="transcoding.type == 'POMS'">had status</span>
         <span ng-if="transcoding.type != 'POMS'">heeft status</span>
-        <span title="{{trqnscoding.status}}">'{{transcoding.guiStatus}}'</span>
+        <span title="{{transcoding.stateDescription}}">'{{transcoding.guiStatus}}'</span>
         <span ng-if="transcoding.endDate">en is beëindigd op {{transcoding | searchColumnFilter:"endDate" }}</span>
       </div>
     </div>
