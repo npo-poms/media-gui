@@ -236,23 +236,21 @@ angular.module( 'poms.media.services' ).factory( 'MediaService', [
 
             setYear: function ( media, data ) {
                 if ( !data ) {
-                    return del( media, '/year/' );
+                    return del( media, '/year' );
                 }
                 return post( media, '/year', { 'year': data } );
             },
 
             setAgeRating: function ( media, ageRating ) {
                 if ( !ageRating ) {
-                    return del( media, '/ageRating/' );
+                    return del( media, '/ageRating' );
                 }
                 return post( media, '/ageRating', ageRating );
             },
 
             setContentRatings: function ( media, contentRatings ) {
-                if ( !contentRatings ) {
-                    return del( media, '/contentRatings/' );
-                }
-                return post( media, '/contentRatings', contentRatings );
+                // there is no DELETE for content ratings: an empty list removes them
+                return post( media, '/contentRatings', contentRatings || [] );
             },
 
             getGeoRestrictions: function ( media ) {
